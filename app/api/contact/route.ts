@@ -1,0 +1,122 @@
+import { randomUUID } from "node:crypto";
+import { Resend } from "resend";
+
+import { contactSchema } from "@/lib/contact-schema";
+
+export const runtime = "nodejs";
+
+const CONTACT_EMAIL = "augusto.souza8330@gmail.com";
+const MAX_BODY_SIZE = 10 * 1024;
+
+export async function POST(request: Request) {
+  const origin = request.headers.get("origin");
+
+  if (origin) {
+    try {
+      if (new URL(origin).origin !== new URL(request.url).origin) {
+        return Response.json(
+          { message: "Origem da solicitação inválida." },
+          { status: 403 },
+        );
+      }
+    } catch {
+      return Response.json(
+        { message: "Origem da solicitação inválida." },
+        { status: 403 },
+      );
+    }
+  }
+
+  const rawBody = await request.text();
+
+  if (rawBody.length > MAX_BODY_SIZE) {
+    return Response.json(
+      { message: "O conteúdo enviado excede o limite permitido." },
+      { status: 413 },
+    );
+  }
+
+  let body: unknown;
+
+  try {
+    body = JSON.parse(rawBody);
+  } catch {
+    return Response.json(
+      { message: "Não foi possível interpretar os dados enviados." },
+      { status: 400 },
+    );
+  }
+
+  const validation = contactSchema.safeParse(body);
+
+  if (!validation.success) {
+    return Response.json(
+      { message: "Verifique os campos e tente novamente." },
+      { status: 400 },
+    );
+  }
+
+  const { name, email, phone, message, website } = validation.data;
+
+  // Honeypot: responde como sucesso sem enviar e-mail para bots.
+  if (website?.trim()) {
+    return Response.json({ message: "Mensagem enviada com sucesso." });
+  }
+
+  const apiKey = process.env.RESEND_API_KEY;
+  const from = process.env.RESEND_FROM_EMAIL;
+
+  if (!apiKey || !from) {
+    console.error("Resend não configurado: verifique as variáveis de ambiente.");
+    return Response.json(
+      { message: "O formulário está temporariamente indisponível." },
+      { status: 503 },
+    );
+  }
+
+  const resend = new Resend(apiKey);
+
+  try {
+    const { data, error } = await resend.emails.send(
+      {
+        from,
+        to: [CONTACT_EMAIL],
+        replyTo: email,
+        subject: "Nova mensagem recebida pelo portfólio",
+        text: [
+          "Nova mensagem recebida pelo formulário do portfólio.",
+          "",
+          `Nome: ${name}`,
+          `E-mail: ${email}`,
+          `Telefone: ${phone}`,
+          "",
+          "Mensagem:",
+          message,
+        ].join("\n"),
+      },
+      {
+        idempotencyKey: `contact/${randomUUID()}`,
+      },
+    );
+
+    if (error) {
+      console.error("Erro ao enviar mensagem pelo Resend:", error);
+      return Response.json(
+        { message: "Não foi possível enviar sua mensagem. Tente novamente." },
+        { status: 502 },
+      );
+    }
+
+    return Response.json({
+      message: "Mensagem enviada com sucesso.",
+      id: data?.id,
+    });
+  } catch (error) {
+    // Trata apenas falhas inesperadas de rede/execução.
+    console.error("Falha inesperada ao enviar mensagem:", error);
+    return Response.json(
+      { message: "Ocorreu um erro ao enviar sua mensagem. Tente novamente." },
+      { status: 500 },
+    );
+  }
+}
