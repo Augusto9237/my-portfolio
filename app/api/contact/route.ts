@@ -28,13 +28,49 @@ export async function POST(request: Request) {
     }
   }
 
-  const rawBody = await request.text();
+  const contentLength = Number(request.headers.get("content-length") ?? 0);
 
-  if (rawBody.length > MAX_BODY_SIZE) {
+  if (contentLength > MAX_BODY_SIZE) {
     return Response.json(
       { message: "O conteúdo enviado excede o limite permitido." },
       { status: 413 },
     );
+  }
+
+  let rawBody = "";
+
+  if (request.body) {
+    const reader = request.body.getReader();
+    const decoder = new TextDecoder();
+    let totalBytes = 0;
+
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+
+        if (done) break;
+
+        totalBytes += value.byteLength;
+
+        if (totalBytes > MAX_BODY_SIZE) {
+          await reader.cancel();
+
+          return Response.json(
+            { message: "O conteúdo enviado excede o limite permitido." },
+            { status: 413 },
+          );
+        }
+
+        rawBody += decoder.decode(value, { stream: true });
+      }
+
+      rawBody += decoder.decode();
+    } catch {
+      return Response.json(
+        { message: "Não foi possível ler os dados enviados." },
+        { status: 400 },
+      );
+    }
   }
 
   let body: unknown;
