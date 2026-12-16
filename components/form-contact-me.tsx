@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import { LoaderCircle, Send } from "lucide-react";
@@ -21,6 +21,7 @@ import {
 
 export function FormContactMe() {
   const [isLoading, setIsLoading] = useState(false);
+  const idempotencyRef = useRef<{ payload: string; key: string } | null>(null);
 
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
@@ -37,12 +38,24 @@ export function FormContactMe() {
     setIsLoading(true);
 
     try {
+      const payload = JSON.stringify(values);
+
+      // Reutiliza a chave para retries do mesmo conteúdo, mas cria outra
+      // quando o usuário altera os dados ou inicia um novo envio após sucesso.
+      if (idempotencyRef.current?.payload !== payload) {
+        idempotencyRef.current = {
+          payload,
+          key: crypto.randomUUID(),
+        };
+      }
+
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          "Idempotency-Key": idempotencyRef.current.key,
         },
-        body: JSON.stringify(values),
+        body: payload,
       });
 
       const result = (await response.json().catch(() => null)) as
@@ -57,6 +70,7 @@ export function FormContactMe() {
       }
 
       toast.success(result?.message ?? "Mensagem enviada com sucesso.");
+      idempotencyRef.current = null;
       form.reset();
     } catch {
       toast.error(
