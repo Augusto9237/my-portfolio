@@ -15,12 +15,15 @@ import {
 import {
     SiBetterauth,
     SiCloudflare,
+    SiFirebase,
     SiMercadopago,
+    SiMui,
     SiPostgresql,
     SiPrisma,
     SiShadcnui,
     SiStripe,
     SiTypescript,
+    SiVite,
 } from "react-icons/si";
 
 const projects = [
@@ -150,6 +153,56 @@ const projects = [
         images: [],
         demo: null,
         repository: "https://github.com/Augusto9237/Autotech",
+    },
+    {
+        id: "portfoliogah",
+        name: "Portfólio Gah — Consultoria Comercial",
+        category: "Website / Portfólio",
+        description:
+            "Website institucional desenvolvido para apresentar a trajetória, as competências e o portfólio de um consultor comercial, com páginas dedicadas à apresentação profissional e ao contato.",
+        features: [
+            "Página inicial de apresentação profissional.",
+            "Seções de perfil, áreas de expertise e portfólio.",
+            "Página de contato para facilitar novas oportunidades.",
+            "Layout responsivo com navegação entre seções.",
+        ],
+        technologies: [
+            { name: "React", icon: FaReact },
+            { name: "TypeScript", icon: SiTypescript },
+            { name: "Vite", icon: SiVite },
+            { name: "Tailwind CSS", icon: RiTailwindCssFill },
+            { name: "Material UI", icon: SiMui },
+            { name: "Cloudflare", icon: SiCloudflare },
+        ],
+        images: [],
+        demo: null,
+        repository: "https://github.com/Augusto9237/Portfoliogah",
+    },
+    {
+        id: "amazon-food",
+        name: "Amazon Food",
+        category: "SaaS / Food Service",
+        description:
+            "Sistema para gestão da operação de restaurantes, reunindo pedidos, produtos, mesas, atendentes e ferramentas de venda em um único ambiente.",
+        features: [
+            "Gestão de pedidos e acompanhamento do fluxo de atendimento.",
+            "Cadastro e organização de produtos e categorias.",
+            "Gestão de mesas e atendimento por mesa.",
+            "PDV para registrar e gerenciar vendas.",
+            "Painel de cozinha (KDS) e gestão de atendentes.",
+        ],
+        technologies: [
+            { name: "Next.js 15", icon: RiNextjsFill },
+            { name: "React 19", icon: FaReact },
+            { name: "TypeScript", icon: SiTypescript },
+            { name: "Firebase", icon: SiFirebase },
+            { name: "NextAuth", icon: RiNextjsFill },
+            { name: "Tailwind CSS", icon: RiTailwindCssFill },
+            { name: "Zod", icon: SiTypescript },
+        ],
+        images: [],
+        demo: null,
+        repository: "https://github.com/Augusto9237/amazon-food",
     },
 ];
 
