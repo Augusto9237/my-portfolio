@@ -5,6 +5,7 @@ import Link from "next/link";
 import { BsGithub } from "react-icons/bs";
 import {
     FaAws,
+    FaCode,
     FaNodeJs,
     FaReact,
 } from "react-icons/fa";
@@ -22,7 +23,6 @@ import {
     SiMui,
     SiNestjs,
     SiPostgresql,
-    SiRxjs,
     SiPrisma,
     SiShadcnui,
     SiStripe,
@@ -224,7 +224,7 @@ const projects = [
         technologies: [
             { name: "Angular 17", icon: SiAngular },
             { name: "TypeScript 5", icon: SiTypescript },
-            { name: "RxJS 7", icon: SiRxjs },
+            { name: "RxJS 7", icon: FaCode },
         ],
         images: [],
         demo: null,
