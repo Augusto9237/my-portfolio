@@ -3,121 +3,260 @@ import { Badge } from "@/components/ui/badge";
 import { SquareArrowOutUpRight } from "lucide-react";
 import Link from "next/link";
 import { BsGithub } from "react-icons/bs";
-import { FaAws, FaNodeJs, FaReact } from "react-icons/fa";
-import { RiNextjsFill, RiTailwindCssFill } from "react-icons/ri";
-import { SiPrisma, SiShadcnui, SiTypescript } from "react-icons/si";
-import { SiMercadopago } from "react-icons/si";
+import {
+    FaAws,
+    FaNodeJs,
+    FaReact,
+} from "react-icons/fa";
+import {
+    RiNextjsFill,
+    RiTailwindCssFill,
+} from "react-icons/ri";
+import {
+    SiBetterauth,
+    SiCloudflare,
+    SiMercadopago,
+    SiPostgresql,
+    SiPrisma,
+    SiShadcnui,
+    SiStripe,
+    SiTypescript,
+} from "react-icons/si";
 
-const projectsImages = [
+const projects = [
     {
-        id: "1",
-        images: [
-            "https://tdpicjcnerrhbfxjnwjp.supabase.co/storage/v1/object/sign/assets/tela-inicial.png?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJhc3NldHMvdGVsYS1pbmljaWFsLnBuZyIsImlhdCI6MTczMDgwOTcyNCwiZXhwIjoxNzYyMzQ1NzI0fQ.k2bK4sfSSIRbu6I8qLPVLlYhOBx6E58p38_7EeKRqSQ&t=2024-11-05T12%3A28%3A45.083Z",
-            "https://tdpicjcnerrhbfxjnwjp.supabase.co/storage/v1/object/sign/assets/tela-detalhes.png?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJhc3NldHMvdGVsYS1kZXRhbGhlcy5wbmciLCJpYXQiOjE3MzA4MDk3OTgsImV4cCI6MTc2MjM0NTc5OH0.1-nqhkb4wYRN6bU82sDwxS_JnDX5sXKvZodOeN7wJ24&t=2024-11-05T12%3A29%3A59.340Z",
-            "https://tdpicjcnerrhbfxjnwjp.supabase.co/storage/v1/object/sign/assets/tela-carrinho.png?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJhc3NldHMvdGVsYS1jYXJyaW5oby5wbmciLCJpYXQiOjE3MzA4MDk5MTQsImV4cCI6MTc2MjM0NTkxNH0.uk7hZOCVexQ9XpteFNtz57kqttkFtvhZrvp7f642Tzk&t=2024-11-05T12%3A31%3A55.345Z",
-            "https://tdpicjcnerrhbfxjnwjp.supabase.co/storage/v1/object/sign/assets/tela-checkout.png?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJhc3NldHMvdGVsYS1jaGVja291dC5wbmciLCJpYXQiOjE3MzA4MDk5MzIsImV4cCI6MTc2MjM0NTkzMn0.IzIYxDI8B4pv4QxGiSG3vFARFovcrc9wxcndpG7lDYk&t=2024-11-05T12%3A32%3A13.092Z",
-            "https://tdpicjcnerrhbfxjnwjp.supabase.co/storage/v1/object/sign/assets/tela_dashboard.png?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJhc3NldHMvdGVsYV9kYXNoYm9hcmQucG5nIiwiaWF0IjoxNzMwODA5OTYwLCJleHAiOjE3NjIzNDU5NjB9.snnfR-_3va5id_7eGVSf7g3XqT28vG_h083AR0Ot6uM&t=2024-11-05T12%3A32%3A41.768Z"
-        ]
+        id: "dg-notas",
+        name: "DG — Plataforma de Mentoria e Redação",
+        category: "SaaS / EdTech",
+        description:
+            "Plataforma educacional que conecta professores e alunos em um ambiente de aprendizagem, correção de redações e acompanhamento de desempenho.",
+        features: [
+            "Correção de redações organizada pelas cinco competências do ENEM.",
+            "Dashboards específicos para alunos e professores.",
+            "Agendamento de mentorias e gestão de alunos.",
+            "Área de membros com videoaulas e acesso protegido.",
+            "PWA e notificações para engajamento dos usuários.",
+        ],
+        technologies: [
+            { name: "Next.js 16", icon: RiNextjsFill },
+            { name: "React 19", icon: FaReact },
+            { name: "TypeScript", icon: SiTypescript },
+            { name: "PostgreSQL", icon: SiPostgresql },
+            { name: "Prisma", icon: SiPrisma },
+            { name: "Better Auth", icon: SiBetterauth },
+            { name: "Cloudflare R2", icon: SiCloudflare },
+            { name: "Tailwind CSS", icon: RiTailwindCssFill },
+        ],
+        images: [],
+        demo: null,
+        repository: "https://github.com/Augusto9237/dg-notas",
     },
-]
+    {
+        id: "usemana",
+        name: "Use Mana — E-commerce",
+        category: "E-commerce",
+        description:
+            "E-commerce em produção, desenvolvido de ponta a ponta, com experiência de compra, gestão de pedidos e operação integrada ao painel administrativo e PDV.",
+        features: [
+            "Catálogo de produtos com variantes, tamanhos e controle de estoque.",
+            "Carrinho, checkout e acompanhamento de pedidos.",
+            "Painel administrativo e ponto de venda (PDV).",
+            "Busca de produtos e variantes por código de barras.",
+            "Integração de pagamentos e fluxo de pedidos.",
+        ],
+        technologies: [
+            { name: "Next.js", icon: RiNextjsFill },
+            { name: "React", icon: FaReact },
+            { name: "TypeScript", icon: SiTypescript },
+            { name: "Node.js", icon: FaNodeJs },
+            { name: "Prisma", icon: SiPrisma },
+            { name: "Better Auth", icon: SiBetterauth },
+            { name: "Tailwind CSS", icon: RiTailwindCssFill },
+        ],
+        images: [],
+        demo: "https://rd-fitness-store.vercel.app",
+        repository: "https://github.com/Augusto9237/use-mana-ecommerce",
+    },
+    {
+        id: "auto-tech",
+        name: "Auto Tech",
+        category: "E-commerce",
+        description:
+            "E-commerce especializado em acessórios, som e eletrônicos automotivos, com catálogo, jornada de compra e ferramentas de administração.",
+        features: [
+            "Catálogo de produtos organizado por categorias.",
+            "Carrinho de compras com cálculo de frete.",
+            "Checkout integrado ao Mercado Pago.",
+            "Painel administrativo para produtos e pedidos.",
+        ],
+        technologies: [
+            { name: "React", icon: FaReact },
+            { name: "Next.js", icon: RiNextjsFill },
+            { name: "TypeScript", icon: SiTypescript },
+            { name: "Node.js", icon: FaNodeJs },
+            { name: "Prisma", icon: SiPrisma },
+            { name: "Tailwind CSS", icon: RiTailwindCssFill },
+            { name: "shadcn/ui", icon: SiShadcnui },
+            { name: "Mercado Pago", icon: SiMercadopago },
+            { name: "S3", icon: FaAws },
+        ],
+        images: [],
+        demo: "https://auto-tech-store.vercel.app",
+        repository: "https://github.com/Augusto9237/auto-tech-store",
+    },
+    {
+        id: "orcafacil",
+        name: "OrçaFácil",
+        category: "SaaS / Gestão",
+        description:
+            "Aplicação de gestão comercial para estruturar o fluxo de orçamentos e ordens de serviço, com foco em uma operação simples e centralizada.",
+        features: [
+            "Cadastro e organização de clientes.",
+            "Criação e acompanhamento de orçamentos.",
+            "Fluxo de ordens de serviço.",
+            "Interface responsiva para rotinas comerciais.",
+        ],
+        technologies: [
+            { name: "Next.js", icon: RiNextjsFill },
+            { name: "React", icon: FaReact },
+            { name: "TypeScript", icon: SiTypescript },
+            { name: "Node.js", icon: FaNodeJs },
+            { name: "Prisma", icon: SiPrisma },
+            { name: "Tailwind CSS", icon: RiTailwindCssFill },
+        ],
+        images: [],
+        demo: null,
+        repository: "https://github.com/Augusto9237/orcafacil",
+    },
+    {
+        id: "autotech-mvp",
+        name: "Autotech",
+        category: "MVP / E-commerce",
+        description:
+            "MVP experimental de e-commerce automotivo, explorando uma arquitetura de catálogo avançado e recursos de compatibilidade entre veículos e produtos.",
+        features: [
+            "Filtro de compatibilidade por marca, modelo e ano do veículo.",
+            "Catálogo com filtros e navegação por facetas.",
+            "Página de produto com variantes e informações técnicas.",
+            "Carrinho e checkout em múltiplas etapas.",
+        ],
+        technologies: [
+            { name: "Next.js", icon: RiNextjsFill },
+            { name: "React", icon: FaReact },
+            { name: "TypeScript", icon: SiTypescript },
+            { name: "Tailwind CSS", icon: RiTailwindCssFill },
+            { name: "shadcn/ui", icon: SiShadcnui },
+        ],
+        images: [],
+        demo: null,
+        repository: "https://github.com/Augusto9237/Autotech",
+    },
+];
 
 export default function Projects() {
     return (
-        <section id="projects" className="min-h-screen text-white flex flex-col w-full max-w-screen-lg mx-auto max-xl:px-5 max-md:mt-5 overflow-x-hidden">
-            <header className="flex flex-col gap-2 justify-center max-sm:mt-20 mt-28 ">
-                <h1 className="font-bold max-md:text-2xl text-3xl uppercase">Principais projetos</h1>
+        <section
+            id="projects"
+            className="min-h-screen text-white flex flex-col w-full max-w-screen-lg mx-auto max-xl:px-5 max-md:mt-5 overflow-x-hidden"
+        >
+            <header className="flex flex-col gap-2 justify-center max-sm:mt-20 mt-28">
+                <h1 className="font-bold max-md:text-2xl text-3xl uppercase">
+                    Principais projetos
+                </h1>
             </header>
 
-            <main className="flex flex-col w-full py-8 gap-8">
-                <div className="flex max-md:flex-col w-full gap-8">
-                    <div className="p-4 flex-1 flex flex-col bg-zinc-800 overflow-hidden justify-center gap-4 max-md:gap-2 rounded-md">
-                        <Badge>
-                            E-commerce
-                        </Badge>
+            <main className="flex flex-col w-full py-8 gap-12">
+                {projects.map((project) => (
+                    <article
+                        key={project.id}
+                        className="flex max-md:flex-col w-full gap-8"
+                    >
+                        <div className="p-4 flex-1 flex flex-col bg-zinc-800 overflow-hidden justify-center gap-4 max-md:gap-2 rounded-md min-w-0">
+                            <Badge>{project.category}</Badge>
 
-                        <div className="max-md:px-2 px-3.5">
-                            <CarouselProject images={projectsImages[0].images} />
-                        </div>
-                    </div>
-                    <div className="flex-1 flex flex-col justify-center">
-                        <h2 className="font-semibold">Auto Tech</h2>
-
-                        <p className="text-zinc-400 text-justify mb-5">
-                            O Auto Tech é um e-commerce especializado em acessórios, som e eletrônicos automotivos, desenvolvido por mim, utilizando tecnologias modernas e escaláveis.<br />
-                            Funcionalidades:
-                            Catálogo de produtos por categorias.
-                            Carrinho de compras com cálculo de frete.
-                            Checkout seguro com Mercado Pago.
-                            Painel administrativo para gerenciamento de produtos e pedidos.
-                        </p>
-                        <div className="text-zinc-400 gap-2">
-                            <h2 className="font-semibold text-white">Tecnologias utilizadas</h2>
-                            <div className="flex gap-3 flex-wrap">
-                                <span className="flex gap-1 items-center">
-                                    <FaReact />
-                                    ReactJs
-                                </span>
-                                <span className="flex gap-1 items-center">
-                                    <RiNextjsFill />
-                                    NextJs
-                                </span>
-                                <span className="flex gap-1 items-center">
-                                    <RiTailwindCssFill />
-                                    TailwindCss
-                                </span>
-
-                                <span className="flex gap-1 items-center">
-                                    <SiShadcnui />
-                                    Shadcn/ui
-                                </span>
-
-                                <span className="flex gap-1 items-center">
-                                    <FaNodeJs />
-                                    NodeJs
-                                </span>
-
-                                <span className="flex gap-1 items-center">
-                                    <SiTypescript />
-                                    TypeScript
-                                </span>
-
-                                <span className="flex gap-1 items-center">
-                                    <SiPrisma />
-                                    Prisma
-                                </span>
-
-                                <span className="flex gap-1 items-center">
-                                    <FaAws />
-                                    S3
-                                </span>
-
-                                <span className="flex gap-1 items-center">
-                                    <SiMercadopago />
-                                    Mercado Pago
-                                </span>
+                            <div className="max-md:px-2 px-3.5">
+                                {project.images.length > 0 ? (
+                                    <CarouselProject images={project.images} />
+                                ) : (
+                                    <div className="aspect-video w-full rounded-md border border-white/10 bg-zinc-900 flex items-center justify-center">
+                                        <span className="text-zinc-500 text-sm">
+                                            Imagens do projeto em breve
+                                        </span>
+                                    </div>
+                                )}
                             </div>
                         </div>
 
-                        <div className="flex gap-5 items-center mt-5">
-                            <Link href="https://auto-tech-store.vercel.app" target="_blank" className="flex gap-2 text-bold items-center text-primary">
-                                <span className="leading-tight mt-[2px]">
-                                    DEMO
-                                </span>
-                                <SquareArrowOutUpRight size={17} />
-                            </Link>
+                        <div className="flex-1 flex flex-col justify-center min-w-0">
+                            <h2 className="font-semibold text-lg mb-2">
+                                {project.name}
+                            </h2>
 
-                            <Link href="https://github.com/Augusto9237/auto-tech-store" target="_blank" className="flex gap-2 text-bold items-center text-primary">
-                                <span className="leading-tight mt-[2px]">
-                                    REPOSITÓRIO
-                                </span>
-                                <BsGithub size={17} />
-                            </Link>
+                            <p className="text-zinc-400 text-justify mb-4">
+                                {project.description}
+                            </p>
+
+                            <div className="mb-5">
+                                <h3 className="font-semibold text-white mb-2">
+                                    Funcionalidades
+                                </h3>
+                                <ul className="list-disc pl-5 space-y-1 text-zinc-400 text-sm">
+                                    {project.features.map((feature) => (
+                                        <li key={feature}>{feature}</li>
+                                    ))}
+                                </ul>
+                            </div>
+
+                            <div className="text-zinc-400">
+                                <h3 className="font-semibold text-white mb-2">
+                                    Tecnologias utilizadas
+                                </h3>
+                                <div className="flex gap-x-3 gap-y-2 flex-wrap text-sm">
+                                    {project.technologies.map(({ name, icon: Icon }) => (
+                                        <span
+                                            key={name}
+                                            className="flex gap-1 items-center"
+                                        >
+                                            <Icon />
+                                            {name}
+                                        </span>
+                                    ))}
+                                </div>
+                            </div>
+
+                            <div className="flex gap-5 items-center mt-5 flex-wrap">
+                                {project.demo && (
+                                    <Link
+                                        href={project.demo}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="flex gap-2 items-center text-primary"
+                                    >
+                                        <span className="leading-tight mt-[2px]">
+                                            DEMO
+                                        </span>
+                                        <SquareArrowOutUpRight size={17} />
+                                    </Link>
+                                )}
+
+                                {project.repository && (
+                                    <Link
+                                        href={project.repository}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="flex gap-2 items-center text-primary"
+                                    >
+                                        <span className="leading-tight mt-[2px]">
+                                            REPOSITÓRIO
+                                        </span>
+                                        <BsGithub size={17} />
+                                    </Link>
+                                )}
+                            </div>
                         </div>
-                    </div>
-
-                </div>
-
+                    </article>
+                ))}
             </main>
         </section>
-    )
+    );
 }
