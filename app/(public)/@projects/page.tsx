@@ -136,29 +136,6 @@ const projects = [
         repository: "https://github.com/Augusto9237/orcafacil",
     },
     {
-        id: "autotech-mvp",
-        name: "Autotech",
-        category: "MVP / E-commerce",
-        description:
-            "MVP experimental de e-commerce automotivo, explorando uma arquitetura de catálogo avançado e recursos de compatibilidade entre veículos e produtos.",
-        features: [
-            "Filtro de compatibilidade por marca, modelo e ano do veículo.",
-            "Catálogo com filtros e navegação por facetas.",
-            "Página de produto com variantes e informações técnicas.",
-            "Carrinho e checkout em múltiplas etapas.",
-        ],
-        technologies: [
-            { name: "Next.js", icon: RiNextjsFill },
-            { name: "React", icon: FaReact },
-            { name: "TypeScript", icon: SiTypescript },
-            { name: "Tailwind CSS", icon: RiTailwindCssFill },
-            { name: "shadcn/ui", icon: SiShadcnui },
-        ],
-        images: [],
-        demo: null,
-        repository: "https://github.com/Augusto9237/Autotech",
-    },
-    {
         id: "portfoliogah",
         name: "Portfólio Gah — Consultoria Comercial",
         category: "Website / Portfólio",
