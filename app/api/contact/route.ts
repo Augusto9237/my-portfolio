@@ -1,4 +1,3 @@
-import { randomUUID } from "node:crypto";
 import { Resend } from "resend";
 
 import { contactSchema } from "@/lib/contact-schema";
@@ -7,6 +6,8 @@ export const runtime = "nodejs";
 
 const CONTACT_EMAIL = "augusto.souza8330@gmail.com";
 const MAX_BODY_SIZE = 10 * 1024;
+const IDEMPOTENCY_KEY_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
@@ -63,6 +64,15 @@ export async function POST(request: Request) {
     return Response.json({ message: "Mensagem enviada com sucesso." });
   }
 
+  const requestId = request.headers.get("idempotency-key");
+
+  if (!requestId || !IDEMPOTENCY_KEY_PATTERN.test(requestId)) {
+    return Response.json(
+      { message: "Identificador de envio inválido. Atualize a página e tente novamente." },
+      { status: 400 },
+    );
+  }
+
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.RESEND_FROM_EMAIL;
 
@@ -95,7 +105,7 @@ export async function POST(request: Request) {
         ].join("\n"),
       },
       {
-        idempotencyKey: `contact/${randomUUID()}`,
+        idempotencyKey: `contact/${requestId}`,
       },
     );
 
