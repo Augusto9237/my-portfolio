@@ -28,7 +28,8 @@ import {
     SiStripe,
     SiTypescript,
     SiVite,
-    SiDrizzle
+    SiDrizzle,
+    SiShadcnui 
 } from "react-icons/si";
 
 const projects = [
@@ -143,7 +144,7 @@ const projects = [
             { name: "TypeScript", icon: SiTypescript },
             { name: "Vite", icon: SiVite },
             { name: "Tailwind CSS", icon: RiTailwindCssFill },
-            { name: "Material UI", icon: SiMui },
+            { name: "Shadcnui", icon: SiShadcnui },
             { name: "Cloudflare", icon: SiCloudflare },
         ],
         images: [
