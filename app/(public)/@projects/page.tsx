@@ -28,8 +28,7 @@ import {
     SiStripe,
     SiTypescript,
     SiVite,
-    SiDrizzle,
-    SiShadcnui 
+    SiDrizzle
 } from "react-icons/si";
 
 const projects = [
