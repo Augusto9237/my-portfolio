@@ -179,8 +179,8 @@ const projects = [
             { name: "S3", icon: FaAws },
         ],
         images: [
-            "/assets/food1.png",
             "/assets/food2.png",
+            "/assets/food1.png",
             "/assets/food3.png"
         ],
         demo: "https://auto-tech-store.vercel.app",
