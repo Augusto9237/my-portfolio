@@ -3,7 +3,7 @@ import * as React from "react"
 import AutoScroll from "embla-carousel-auto-scroll"
 
 import { BiLogoTypescript } from "react-icons/bi";
-import { FaAngular, FaNodeJs, FaReact } from "react-icons/fa";
+import { FaAngular, FaNodeJs, FaReact, FaDocker  } from "react-icons/fa";
 import { RiFirebaseFill, RiNextjsFill, RiTailwindCssFill } from "react-icons/ri";
 import { SiGraphql, SiPrisma } from "react-icons/si";
 
@@ -25,6 +25,7 @@ const skills = [
     "Graphql",
     "Firebase",
     "Angular.js",
+    "Docker"
 ]
 
 export function CarouselSkills() {
@@ -89,6 +90,10 @@ export function CarouselSkills() {
                             {item === "Angular.js" && <>
                                 <FaAngular />
                                 AngularJs
+                            </>}
+                            {item === "Docker" && <>
+                            <FaDocker />
+                                Docker
                             </>}
                         </div>
                         <div className="w-4 max-sm:w-2 h-full" />

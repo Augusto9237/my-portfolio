@@ -127,6 +127,30 @@ const projects = [
         repository: "https://github.com/Augusto9237/orcafacil",
     },
     {
+        id: "portfoliogah",
+        name: "Portfólio Alexssandra Gaetana — Consultoria Comercial",
+        category: "Website / Portfólio",
+        description:
+            "Website institucional desenvolvido para apresentar a trajetória, as competências e o portfólio de um consultor comercial, com páginas dedicadas à apresentação profissional e ao contato.",
+        features: [
+            "Página inicial de apresentação profissional.",
+            "Seções de perfil, áreas de expertise e portfólio.",
+            "Página de contato para facilitar novas oportunidades.",
+            "Layout responsivo com navegação entre seções.",
+        ],
+        technologies: [
+            { name: "React", icon: FaReact },
+            { name: "TypeScript", icon: SiTypescript },
+            { name: "Vite", icon: SiVite },
+            { name: "Tailwind CSS", icon: RiTailwindCssFill },
+            { name: "Material UI", icon: SiMui },
+            { name: "Cloudflare", icon: SiCloudflare },
+        ],
+        images: [],
+        demo: null,
+        repository: "https://github.com/Augusto9237/Portfoliogah",
+    },
+    {
         id: "auto-tech",
         name: "Auto Tech",
         category: "E-commerce",
@@ -152,30 +176,6 @@ const projects = [
         images: [],
         demo: "https://auto-tech-store.vercel.app",
         repository: "https://github.com/Augusto9237/auto-tech-store",
-    },
-    {
-        id: "portfoliogah",
-        name: "Portfólio Gah — Consultoria Comercial",
-        category: "Website / Portfólio",
-        description:
-            "Website institucional desenvolvido para apresentar a trajetória, as competências e o portfólio de um consultor comercial, com páginas dedicadas à apresentação profissional e ao contato.",
-        features: [
-            "Página inicial de apresentação profissional.",
-            "Seções de perfil, áreas de expertise e portfólio.",
-            "Página de contato para facilitar novas oportunidades.",
-            "Layout responsivo com navegação entre seções.",
-        ],
-        technologies: [
-            { name: "React", icon: FaReact },
-            { name: "TypeScript", icon: SiTypescript },
-            { name: "Vite", icon: SiVite },
-            { name: "Tailwind CSS", icon: RiTailwindCssFill },
-            { name: "Material UI", icon: SiMui },
-            { name: "Cloudflare", icon: SiCloudflare },
-        ],
-        images: [],
-        demo: null,
-        repository: "https://github.com/Augusto9237/Portfoliogah",
     },
     {
         id: "amazon-food",
