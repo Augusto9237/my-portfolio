@@ -146,8 +146,13 @@ const projects = [
             { name: "Material UI", icon: SiMui },
             { name: "Cloudflare", icon: SiCloudflare },
         ],
-        images: [],
-        demo: null,
+        images: [
+            "/assets/ale1.png",
+            "/assets/ale2.png",
+            "/assets/ale3.png",
+            "/assets/oale.png",
+        ],
+        demo: "https://alexssandragah.as-code-dev25.workers.dev",
         repository: "https://github.com/Augusto9237/Portfoliogah",
     },
     {
