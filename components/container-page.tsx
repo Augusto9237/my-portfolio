@@ -111,10 +111,16 @@ export function ContainerPage() {
 
             <TooltipProvider>
                 <Tooltip>
-                    <TooltipTrigger asChild>
-                        <Link href="https://api.whatsapp.com/message/5GZHRZGRNMOGI1?autoload=1&app_absent=0" target="_blank" className="fixed bottom-8 max-lg:right-[2%] right-[15%] max-md:hidden">
-                            <IoLogoWhatsapp size={34} className="fill-green-600 stroke-slate-50" />
-                        </Link>
+                    <TooltipTrigger
+                        render={
+                            <Link
+                                href="https://api.whatsapp.com/message/5GZHRZGRNMOGI1?autoload=1&app_absent=0"
+                                target="_blank"
+                                className="fixed bottom-8 max-lg:right-[2%] right-[15%] max-md:hidden"
+                            />
+                        }
+                    >
+                        <IoLogoWhatsapp size={34} className="fill-green-600 stroke-slate-50" />
                     </TooltipTrigger>
                     <TooltipContent className=" bg-green-800/15 border border-green-700/70">
                         <p className="font-semibold text-green-600/75 text-sm">Falar comigo no WhatsApp</p>
