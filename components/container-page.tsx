@@ -114,7 +114,7 @@ export function ContainerPage() {
                     <TooltipTrigger
                         render={
                             <Link
-                                href="https://api.whatsapp.com/message/5GZHRZGRNMOGI1?autoload=1&app_absent=0"
+                                href="https://wa.me/559183302732"
                                 target="_blank"
                                 className="fixed bottom-8 max-lg:right-[2%] right-[15%] max-md:hidden"
                             />
