@@ -178,7 +178,11 @@ const projects = [
             { name: "Mercado Pago", icon: SiMercadopago },
             { name: "S3", icon: FaAws },
         ],
-        images: [],
+        images: [
+            "/assets/food1.png",
+            "/assets/food2.png",
+            "/assets/food3.png"
+        ],
         demo: "https://auto-tech-store.vercel.app",
         repository: "https://github.com/Augusto9237/auto-tech-store",
     },
