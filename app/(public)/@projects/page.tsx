@@ -28,6 +28,7 @@ import {
     SiStripe,
     SiTypescript,
     SiVite,
+    SiDrizzle
 } from "react-icons/si";
 
 const projects = [
@@ -50,7 +51,7 @@ const projects = [
             { name: "React", icon: FaReact },
             { name: "TypeScript", icon: SiTypescript },
             { name: "Node.js", icon: FaNodeJs },
-            { name: "Prisma", icon: SiPrisma },
+            { name: "Drizzle", icon: SiDrizzle },
             { name: "Better Auth", icon: SiBetterauth },
             { name: "Tailwind CSS", icon: RiTailwindCssFill },
         ],
@@ -97,6 +98,35 @@ const projects = [
         repository: "https://github.com/Augusto9237/dg-notas",
     },
     {
+        id: "orcafacil",
+        name: "OrçaFácil",
+        category: "SaaS / Gestão",
+        description:
+            "Aplicação de gestão comercial para estruturar o fluxo de orçamentos e ordens de serviço, com foco em uma operação simples e centralizada.",
+        features: [
+            "Cadastro e organização de clientes.",
+            "Criação e acompanhamento de orçamentos.",
+            "Fluxo de ordens de serviço.",
+            "Interface responsiva para rotinas comerciais.",
+        ],
+        technologies: [
+            { name: "Next.js", icon: RiNextjsFill },
+            { name: "React", icon: FaReact },
+            { name: "TypeScript", icon: SiTypescript },
+            { name: "Node.js", icon: FaNodeJs },
+            { name: "Prisma", icon: SiPrisma },
+            { name: "Tailwind CSS", icon: RiTailwindCssFill },
+        ],
+        images: [
+            "/assets/orca1.png",
+            "/assets/orca2.png",
+            "/assets/orca3.png",
+            "/assets/orca4.png",
+        ],
+        demo: null,
+        repository: "https://github.com/Augusto9237/orcafacil",
+    },
+    {
         id: "auto-tech",
         name: "Auto Tech",
         category: "E-commerce",
@@ -122,30 +152,6 @@ const projects = [
         images: [],
         demo: "https://auto-tech-store.vercel.app",
         repository: "https://github.com/Augusto9237/auto-tech-store",
-    },
-    {
-        id: "orcafacil",
-        name: "OrçaFácil",
-        category: "SaaS / Gestão",
-        description:
-            "Aplicação de gestão comercial para estruturar o fluxo de orçamentos e ordens de serviço, com foco em uma operação simples e centralizada.",
-        features: [
-            "Cadastro e organização de clientes.",
-            "Criação e acompanhamento de orçamentos.",
-            "Fluxo de ordens de serviço.",
-            "Interface responsiva para rotinas comerciais.",
-        ],
-        technologies: [
-            { name: "Next.js", icon: RiNextjsFill },
-            { name: "React", icon: FaReact },
-            { name: "TypeScript", icon: SiTypescript },
-            { name: "Node.js", icon: FaNodeJs },
-            { name: "Prisma", icon: SiPrisma },
-            { name: "Tailwind CSS", icon: RiTailwindCssFill },
-        ],
-        images: [],
-        demo: null,
-        repository: "https://github.com/Augusto9237/orcafacil",
     },
     {
         id: "portfoliogah",
