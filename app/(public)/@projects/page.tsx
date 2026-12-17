@@ -150,7 +150,7 @@ const projects = [
             "/assets/ale1.png",
             "/assets/ale2.png",
             "/assets/ale3.png",
-            "/assets/oale.png",
+            "/assets/ale4.png",
         ],
         demo: "https://alexssandragah.as-code-dev25.workers.dev",
         repository: "https://github.com/Augusto9237/Portfoliogah",
