@@ -178,11 +178,7 @@ const projects = [
             { name: "Mercado Pago", icon: SiMercadopago },
             { name: "S3", icon: FaAws },
         ],
-        images: [
-            "/assets/food2.png",
-            "/assets/food1.png",
-            "/assets/food3.png"
-        ],
+        images: [],
         demo: "https://auto-tech-store.vercel.app",
         repository: "https://github.com/Augusto9237/auto-tech-store",
     },
@@ -208,7 +204,11 @@ const projects = [
             { name: "Tailwind CSS", icon: RiTailwindCssFill },
             { name: "Zod", icon: SiTypescript },
         ],
-        images: [],
+        images: [
+            "/assets/food2.png",
+            "/assets/food1.png",
+            "/assets/food3.png"
+        ],
         demo: null,
         repository: "https://github.com/Augusto9237/amazon-food",
     },
