@@ -1,7 +1,7 @@
 import ButtonDownloadResume from "@/components/button-download-resume";
 import { CarouselSkills } from "@/components/carrousel-skills";
 import { Button } from "@/components/ui/button";
-import {ChevronRight } from "lucide-react";
+import { ChevronRight, MoveUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -13,18 +13,22 @@ export default function Home() {
                 <div className="max-sm:pt-14 max-md:mb-5 w-full flex flex-col">
                     <div className="flex flex-col">
                         <span className="">Olá! Meu nome é <span className="font-bold">Augusto Sousa</span> e eu sou</span>
-                        <h1 className="max-md:text-2xl text-3xl font-bold uppercase mb-2">Desenvolverdor Full Stack</h1>
+                        <h1 className="max-md:text-2xl text-5xl font-bold uppercase mb-2">Desenvolverdor <br />
+                            <span className="font-extrabold text-6xl max-md:text-3xl bg-linear-to-r from-primary/95 via-sidebar-primary to-primary/95 bg-clip-text text-transparent">Full Stack</span></h1>
                     </div>
                     <p className="text-muted-foreground mb-5 text-justify">
                         Unindo estética e performance: do front-end ao back-end, desenvolvo soluções integradas que transformam ideias em experiências completas.
                     </p>
                     <div className="flex items-center max-sm:grid max-sm:grid-cols-2 gap-5 mt-5 w-full">
                         <Link href="#projects" className="max-md:w-full">
-                            <Button className="w-full gap-1 uppercase">
-                                <div className="mt-[2px]">
+                            <Button className="w-full gap-2 uppercase" size="lg">
+                                <span className="bg-muted-foreground/10 rounded-full p-1">
+                                    <MoveUpRight />
+                                </span>
+                                <p className="mt-0.5">
                                     Projetos
-                                </div>
-                                <ChevronRight size={18} />
+                                </p>
+                                <ChevronRight />
                             </Button>
                         </Link>
                         <ButtonDownloadResume />

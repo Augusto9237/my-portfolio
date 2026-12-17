@@ -11,16 +11,27 @@ import { AspectRatio } from "./ui/aspect-ratio"
 
 interface CarouselProps {
     images: string[]
+    projectName?: string
 }
 
-export function CarouselProject({ images }: CarouselProps) {
+export function CarouselProject({ images, projectName }: CarouselProps) {
     return (
         <Carousel className="w-full">
             <CarouselContent>
                 {images.map((img, index) => (
                     <CarouselItem key={index}>
-                        <AspectRatio ratio={16 / 9}>
-                            {/* <Image src={img} height={0} width={0} className="w-full h-full max-lg:h-auto object-fill" sizes="100vw" alt="" /> */}
+                        <AspectRatio ratio={16 / 9} className="overflow-hidden rounded-md">
+                            <Image
+                                src={img}
+                                fill
+                                className="object-fill"
+                                sizes="(max-width: 768px) 100vw, 50vw"
+                                alt={
+                                    projectName
+                                        ? `${projectName} — imagem ${index + 1}`
+                                        : `Imagem do projeto ${index + 1}`
+                                }
+                            />
                         </AspectRatio>
                     </CarouselItem>
                 ))}

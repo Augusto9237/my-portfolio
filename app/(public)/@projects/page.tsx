@@ -31,33 +31,7 @@ import {
 } from "react-icons/si";
 
 const projects = [
-    {
-        id: "dg-notas",
-        name: "DG — Plataforma de Mentoria e Redação",
-        category: "SaaS / EdTech",
-        description:
-            "Plataforma educacional que conecta professores e alunos em um ambiente de aprendizagem, correção de redações e acompanhamento de desempenho.",
-        features: [
-            "Correção de redações organizada pelas cinco competências do ENEM.",
-            "Dashboards específicos para alunos e professores.",
-            "Agendamento de mentorias e gestão de alunos.",
-            "Área de membros com videoaulas e acesso protegido.",
-            "PWA e notificações para engajamento dos usuários.",
-        ],
-        technologies: [
-            { name: "Next.js 16", icon: RiNextjsFill },
-            { name: "React 19", icon: FaReact },
-            { name: "TypeScript", icon: SiTypescript },
-            { name: "PostgreSQL", icon: SiPostgresql },
-            { name: "Prisma", icon: SiPrisma },
-            { name: "Better Auth", icon: SiBetterauth },
-            { name: "Cloudflare R2", icon: SiCloudflare },
-            { name: "Tailwind CSS", icon: RiTailwindCssFill },
-        ],
-        images: [],
-        demo: null,
-        repository: "https://github.com/Augusto9237/dg-notas",
-    },
+
     {
         id: "usemana",
         name: "Use Mana — E-commerce",
@@ -80,9 +54,47 @@ const projects = [
             { name: "Better Auth", icon: SiBetterauth },
             { name: "Tailwind CSS", icon: RiTailwindCssFill },
         ],
-        images: [],
-        demo: "https://rd-fitness-store.vercel.app",
+        images: [
+            "/assets/use-mana1.png",
+            "/assets/use-mana2.png",
+            "/assets/use-mana3.png",
+            "/assets/use-mana4.png",
+        ],
+        demo: "https://use-mana-ecommerce.vercel.app",
         repository: "https://github.com/Augusto9237/use-mana-ecommerce",
+    },
+    {
+        id: "dg-notas",
+        name: "DG Redação — Plataforma de Mentoria e Redação",
+        category: "SaaS / EdTech",
+        description:
+            "Plataforma educacional que conecta professores e alunos em um ambiente de aprendizagem, correção de redações e acompanhamento de desempenho.",
+        features: [
+            "Correção de redações organizada pelas cinco competências do ENEM.",
+            "Dashboards específicos para alunos e professores.",
+            "Agendamento de mentorias e gestão de alunos.",
+            "Área de membros com videoaulas e acesso protegido.",
+            "PWA e notificações para engajamento dos usuários.",
+        ],
+        technologies: [
+            { name: "Next.js 16", icon: RiNextjsFill },
+            { name: "React 19", icon: FaReact },
+            { name: "TypeScript", icon: SiTypescript },
+            { name: "PostgreSQL", icon: SiPostgresql },
+            { name: "Prisma", icon: SiPrisma },
+            { name: "Better Auth", icon: SiBetterauth },
+            { name: "Cloudflare R2", icon: SiCloudflare },
+            { name: "Tailwind CSS", icon: RiTailwindCssFill },
+        ],
+        images: [
+            "/assets/dg1.png",
+            "/assets/dg2.png",
+            "/assets/dg3.png",
+            "/assets/dg4.png",
+            "/assets/dg5.png"
+        ],
+        demo: "https://dg-redacao.vercel.app",
+        repository: "https://github.com/Augusto9237/dg-notas",
     },
     {
         id: "auto-tech",
@@ -261,7 +273,10 @@ export default function Projects() {
 
                             <div className="max-md:px-2 px-3.5">
                                 {project.images.length > 0 ? (
-                                    <CarouselProject images={project.images} />
+                                    <CarouselProject
+                                        images={project.images}
+                                        projectName={project.name}
+                                    />
                                 ) : (
                                     <div className="aspect-video w-full rounded-md border border-white/10 bg-zinc-900 flex items-center justify-center">
                                         <span className="text-zinc-500 text-sm">

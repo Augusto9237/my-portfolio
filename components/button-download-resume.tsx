@@ -32,9 +32,11 @@ export default function ButtonDownloadResume() {
     };
 
     return (
-        <Button variant="secondary" onClick={downloadPDF} className='flex gap-2 items-center font-semibold uppercase max-md:w-full'>
-            <RiDownload2Fill />
-            <span className='mt-1 flex'>
+        <Button variant="secondary" onClick={downloadPDF} size="lg" className='flex gap-2 items-center font-semibold uppercase max-md:w-full'>
+            <span className="bg-muted-foreground/10 rounded-full p-1">
+                <RiDownload2Fill />
+            </span>
+            <span className='mt-0.5'>
                 Currículo
             </span>
         </Button>
