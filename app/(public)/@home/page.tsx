@@ -8,7 +8,7 @@ import Link from "next/link";
 
 export default function Home() {
     return (
-        <section id="home" className="min-h-[100dvh] relative max-h-screen overflow-hidden flex flex-col w-full max-w-screen-lg mx-auto max-xl:px-5 max-md:mt-5 bg-radial-[at_50%_75%] from-primary/10 via-background to-transparent to-90%">
+        <section id="home" className="min-h-[100dvh] relative  overflow-hidden flex flex-col w-full max-w-screen-lg mx-auto max-xl:px-5 max-md:mt-5 bg-radial-[at_50%_75%] from-primary/10 via-background to-transparent to-90%">
             <main className="flex max-md:flex-col max-md:gap-0 md:gap-12 w-full flex-1 items-center justify-center">
                 <div className="max-sm:pt-14 max-md:mb-5 w-full flex flex-col">
                     <div className="flex flex-col">
