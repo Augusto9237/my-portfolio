@@ -36,8 +36,8 @@ export function CarouselProject({ images, projectName }: CarouselProps) {
                     </CarouselItem>
                 ))}
             </CarouselContent>
-            <CarouselPrevious className="bg-transparent hover:bg-transparent text-white/80 hover:text-white border-none -left-8" />
-            <CarouselNext className="bg-transparent hover:bg-transparent text-white/80 hover:text-white border-none -right-8" />
+            <CarouselPrevious className="bg-transparent hover:bg-transparent text-white/80 hover:text-white border-none -left-7 size-6" />
+            <CarouselNext className="bg-transparent hover:bg-transparent text-white/80 hover:text-white border-none -right-7 size-6" />
         </Carousel>
     )
 }

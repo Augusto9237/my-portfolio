@@ -283,7 +283,7 @@ export default function Projects() {
                         key={project.id}
                         className="flex max-md:flex-col w-full gap-8"
                     >
-                        <div className="p-4 flex-1 flex flex-col bg-zinc-800 overflow-hidden justify-center gap-4 max-md:gap-2 rounded-md min-w-0">
+                        <div className="p-4 flex-1 flex flex-col bg-zinc-900 overflow-hidden justify-center gap-4 max-md:gap-2 rounded-md min-w-0">
                             <Badge>{project.category}</Badge>
 
                             <div className="max-md:px-2 px-3.5">
