@@ -9,7 +9,7 @@ export default function Contact() {
                 <div className="w-full h-full flex flex-col max-md:mb-5">
                     <h1 className="font-bold max-md:text-2xl text-3xl uppercase">Entre em contato</h1>
 
-                    <div className="flex flex-col max-md:hidden">
+                    <div className="flex flex-col gap-1 max-md:hidden">
                         <p className="text-muted-foreground text-justify flex gap-2">
                             <Mail size={18} className="mt-1" />
                             augusto.souza8330@gmail.com
