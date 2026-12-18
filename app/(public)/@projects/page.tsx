@@ -28,7 +28,8 @@ import {
     SiStripe,
     SiTypescript,
     SiVite,
-    SiDrizzle
+    SiDrizzle,
+    SiReactquery
 } from "react-icons/si";
 
 const projects = [
@@ -52,7 +53,10 @@ const projects = [
             { name: "TypeScript", icon: SiTypescript },
             { name: "Node.js", icon: FaNodeJs },
             { name: "Drizzle", icon: SiDrizzle },
+            { name: "ReactQuery", icon: SiReactquery },
             { name: "Better Auth", icon: SiBetterauth },
+            { name: "Mercado Pago", icon: SiMercadopago },
+            { name: "Cloudflare R2", icon: SiCloudflare },
             { name: "Tailwind CSS", icon: RiTailwindCssFill },
         ],
         images: [
